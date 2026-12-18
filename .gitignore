@@ -1,0 +1,18 @@
+# Virtual environments & Python caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# SQLite database (share sql/schema.sql instead)
+*.db
+*.sqlite
+*.sqlite3
+
+# Large raw datasets
+data/raw/*.csv
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db

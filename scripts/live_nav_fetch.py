@@ -1,46 +1,55 @@
-import glob
 import os
 import pandas as pd
+import requests
 
-raw_files = sorted(glob.glob("data/raw/*.csv"))
-datasets = {}
+RAW_DIR = os.path.join("data", "raw")
 
-print("=== 1. LOADING & INSPECTING CSV DATASETS ===")
-for path in raw_files:
-    name = os.path.basename(path)
-    df = pd.read_csv(path)
-    datasets[name] = df
+SCHEMES = {
+    125497: "HDFC Top 100 Direct (requested label)",
+    119551: "SBI Bluechip (requested label)",
+    120503: "ICICI Bluechip (requested label)",
+    118632: "Nippon Large Cap (requested label)",
+    119092: "Axis Bluechip (requested label)",
+    120841: "Kotak Bluechip (requested label)",
+}
 
-    print(f"\n--- {name} ---")
-    print("Shape:", df.shape)
-    print("Dtypes:\n", df.dtypes)
-    print("Head:\n", df.head(3))
-    print("Nulls:\n", df.isnull().sum()[df.isnull().sum() > 0])
-    print("Duplicate rows:", df.duplicated().sum())
 
-# --- 2. EXPLORE FUND MASTER ---
-# Update filename/column names below if your CSV uses slightly different names
-if "fund_master.csv" in datasets:
-    fm = datasets["fund_master.csv"]
-    print("\n=== 2. FUND MASTER EXPLORATION ===")
-    for col in ["fund_house", "category", "sub_category", "risk_grade"]:
-        if col in fm.columns:
-            print(f"Unique {col} ({fm[col].nunique()}):", fm[col].unique()[:10])
+def fetch_scheme_nav(amfi_code: int, timeout: int = 20) -> tuple[dict, pd.DataFrame]:
+    url = f"https://api.mfapi.in/mf/{amfi_code}"
+    resp = requests.get(url, timeout=timeout)
+    resp.raise_for_status()
+    payload = resp.json()
 
-# --- 3. VALIDATE AMFI CODES ---
-if "fund_master.csv" in datasets and "nav_history.csv" in datasets:
-    fm = datasets["fund_master.csv"]
-    nh = datasets["nav_history.csv"]
+    meta = payload.get("meta", {})
+    records = payload.get("data", [])
+    df = pd.DataFrame(records)
+    if df.empty:
+        return meta, df
 
-    # Update 'amfi_code' if the column is named 'scheme_code' in your files
-    code_col = "amfi_code" if "amfi_code" in fm.columns else "scheme_code"
-    fm_codes = set(fm[code_col].dropna().unique())
-    nh_codes = set(nh[code_col].dropna().unique())
+    df["date"] = pd.to_datetime(df["date"], format="%d-%m-%Y", errors="coerce")
+    df["nav"] = pd.to_numeric(df["nav"], errors="coerce")
+    df = df.dropna(subset=["date", "nav"]).sort_values("date").reset_index(drop=True)
+    df.insert(0, "amfi_code", amfi_code)
+    df["scheme_name"] = meta.get("scheme_name", "")
+    df["fund_house"] = meta.get("fund_house", "")
+    df["date"] = df["date"].dt.strftime("%Y-%m-%d")
+    return meta, df
 
-    missing_in_nav = fm_codes - nh_codes
-    print("\n=== 3. DATA QUALITY SUMMARY ===")
-    print(f"Total codes in fund_master: {len(fm_codes)}")
-    print(f"Total codes in nav_history: {len(nh_codes)}")
-    print(f"Codes in fund_master missing from nav_history: {len(missing_in_nav)}")
-    if missing_in_nav:
-        print("Missing codes:", list(missing_in_nav)[:20])
+
+def main() -> None:
+    os.makedirs(RAW_DIR, exist_ok=True)
+    for code, label in SCHEMES.items():
+        meta, df = fetch_scheme_nav(code)
+        out_path = os.path.join(RAW_DIR, f"live_nav_{code}.csv")
+        df.to_csv(out_path, index=False)
+        api_name = meta.get("scheme_name", "UNKNOWN")
+        latest_date = df["date"].iloc[-1] if not df.empty else "N/A"
+        latest_nav = df["nav"].iloc[-1] if not df.empty else "N/A"
+        print(
+            f"[{code}] {label} -> API: '{api_name}' | "
+            f"rows={len(df)}, latest={latest_date} (NAV={latest_nav}) -> {out_path}"
+        )
+
+
+if __name__ == "__main__":
+    main()

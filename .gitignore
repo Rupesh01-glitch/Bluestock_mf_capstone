@@ -10,9 +10,6 @@ __pycache__/
 *.sqlite
 *.sqlite3
 
-# Large raw datasets
-data/raw/*.csv
-
 # OS & editor clutter
 .DS_Store
 Thumbs.db

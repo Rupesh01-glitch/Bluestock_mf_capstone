@@ -1,6 +1,5 @@
 import glob
 import os
-import re
 import pandas as pd
 
 RAW_DIR = os.path.join("data", "raw")

@@ -126,4 +126,8 @@ The `data/raw/` directory contains 10 numbered capstone CSV files (prefixed with
 ---
 
 ## Live API (`live_nav_fetch.py`) Source Note
-Live JSON fetched from `https://api.mfapi.in/mf/{code}` for codes `125497`, `119551`, `120503`, `118632`, `119092`, `120841` is saved to `data/raw/live_nav_{code}.csv` (gitignored). Note that on live AMFI (`mfapi.in`), 5 of the 6 codes (`125497`, `119551`, `120503`, `119092`, `120841`) map to different schemes than the labels listed in the project prompt (only `118632` matches Nippon India Large Cap Direct).
+Live JSON fetched from `https://api.mfapi.in/mf/{code}` for codes `125497`, `119551`, `120503`, `118632`, `119092`, `120841` is saved to `data/raw/live_nav_{code}.csv` (tracked in Git as of `6afde25`). Note that on live AMFI (`mfapi.in`), 5 of the 6 codes (`125497`, `119551`, `120503`, `119092`, `120841`) map to different schemes than the labels listed in the project prompt (only `118632` matches Nippon India Large Cap Direct).
+
+## Derived Day 3 Outputs (`data/processed/`)
+- **`alpha_beta.csv`** (40 rows × 16 cols): OLS regression of daily returns on `NIFTY100` (`alpha_daily`, `alpha_annual`, `alpha_annual_pct`, `beta`, `r_squared`, `p_value`, `std_err`) plus full-window annualized tracking error vs `NIFTY100` and `NIFTY50`.
+- **`fund_scorecard.csv`** (40 rows × 35 cols): Combined metrics (`cagr_1y_pct`, `cagr_3y_pct`, `cagr_full_pct`, `sharpe_ratio`, `sortino_ratio`, `alpha_annual_pct`, `beta`, `max_drawdown_pct`, `peak_date`, `trough_date`) and 0–100 composite `score` (`30% 3Y return + 25% Sharpe + 20% Alpha + 15% inverse expense ratio + 10% inverse max drawdown`).

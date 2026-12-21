@@ -4,12 +4,14 @@ End-to-end mutual fund analytics capstone covering data ingestion, cleaning, SQL
 
 ## Project Progress (6-Day Roadmap)
 
-- [x] **Day 1 — Setup & Ingestion:** Folders, `requirements.txt`, `scripts/data_ingestion.py`, `scripts/live_nav_fetch.py`, AMFI cross-validation.
-- [x] **Day 2 — Cleaning, SQLite & Data Dictionary:** 10 cleaned CSVs in `data/processed/`, `sql/schema.sql`, `sql/queries.sql` (10 queries), `bluestock_mf.db` (11 tables), `data_dictionary.md`.
-- [x] **Day 3 — Performance Analytics:** `notebooks/Performance_Analytics.ipynb` (executed), `data/processed/alpha_beta.csv`, `data/processed/fund_scorecard.csv`, `reports/benchmark_comparison.png`.
-- [ ] **Day 4 — EDA & Visualization:** `notebooks/EDA_Analysis.ipynb` (15+ charts), exported PNGs, 10 Markdown findings.
-- [ ] **Day 5 — Advanced Analytics:** `notebooks/Advanced_Analytics.ipynb`, `var_cvar_report.csv`, `recommender.py`, `rolling_sharpe_chart.png`.
-- [ ] **Day 6 — Power BI Dashboard:** `bluestock_mf_dashboard.pbix`, `Dashboard.pdf`, 4 page PNG screenshots.
+| Day | Date | Status | Milestone & Deliverables |
+| --- | --- | --- | --- |
+| **Day 1** | `19 Dec 2026` | Done | Setup & Data Ingestion — folders, `requirements.txt`, `scripts/data_ingestion.py`, `scripts/live_nav_fetch.py`, AMFI cross-validation. |
+| **Day 2** | `22 Dec 2026` | Done | Data Cleaning, SQLite Star Schema & Data Dictionary — 10 cleaned CSVs in `data/processed/`, `sql/schema.sql`, `sql/queries.sql` (10 queries), `bluestock_mf.db` (11 tables), `data_dictionary.md`. |
+| **Day 3** | `23 Dec 2026` | Done | Performance Analytics & Fund Scorecard — `notebooks/Performance_Analytics.ipynb` (executed), `data/processed/alpha_beta.csv`, `data/processed/fund_scorecard.csv`, `reports/benchmark_comparison.png`. |
+| **Day 4** | `Upcoming` | Pending | Exploratory Data Analysis (EDA) & Charts — `notebooks/EDA_Analysis.ipynb` (15+ charts), exported PNGs, 10 Markdown findings. |
+| **Day 5** | `Upcoming` | Pending | Advanced Analytics, Cohorts & Recommender — `notebooks/Advanced_Analytics.ipynb`, `var_cvar_report.csv`, `recommender.py`, `rolling_sharpe_chart.png`. |
+| **Day 6** | `Upcoming` | Pending | Power BI Dashboard & Final Export — `bluestock_mf_dashboard.pbix`, `Dashboard.pdf`, 4 page PNG screenshots. |
 
 ## Repository Structure
 

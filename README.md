@@ -10,7 +10,7 @@ End-to-end mutual fund analytics capstone covering data ingestion, cleaning, SQL
 | **Day 2** | `22 Dec 2026` | Done | Data Cleaning, SQLite Star Schema & Data Dictionary — 10 cleaned CSVs in `data/processed/`, `sql/schema.sql`, `sql/queries.sql` (10 queries), `bluestock_mf.db` (11 tables), `data_dictionary.md`. |
 | **Day 3** | `23 Dec 2026` | Done | Performance Analytics & Fund Scorecard — `notebooks/Performance_Analytics.ipynb` (executed), `data/processed/alpha_beta.csv`, `data/processed/fund_scorecard.csv`, `reports/benchmark_comparison.png`. |
 | **Day 4** | `24 Dec 2026` | Done | Exploratory Data Analysis (EDA) & Charts — `notebooks/EDA_Analysis.ipynb` (executed, 15 PNGs in `reports/` + 2 interactive Plotly views, 10 Markdown findings). |
-| **Day 5** | `Upcoming` | Pending | Advanced Analytics, Cohorts & Recommender — `notebooks/Advanced_Analytics.ipynb`, `var_cvar_report.csv`, `recommender.py`, `rolling_sharpe_chart.png`. |
+| **Day 5** | `28 Dec 2026` | Done | Advanced Analytics, Cohorts & Recommender — `notebooks/Advanced_Analytics.ipynb` (executed), `data/processed/var_cvar_report.csv`, `scripts/recommender.py`, `reports/rolling_sharpe_chart.png`. |
 | **Day 6** | `Upcoming` | Pending | Power BI Dashboard & Final Export — `bluestock_mf_dashboard.pbix`, `Dashboard.pdf`, 4 page PNG screenshots. |
 
 ## Repository Structure
@@ -19,14 +19,17 @@ End-to-end mutual fund analytics capstone covering data ingestion, cleaning, SQL
 Bluestock_mf_capstone/
 ├── data/
 │   ├── raw/                     # 10 numbered source CSVs + 6 live mfapi.in NAV CSVs
-│   └── processed/               # 10 cleaned CSVs + alpha_beta.csv + fund_scorecard.csv
+│   └── processed/               # 10 cleaned CSVs + alpha_beta, fund_scorecard, var_cvar_report
 ├── notebooks/
-│   └── Performance_Analytics.ipynb
+│   ├── Performance_Analytics.ipynb
+│   ├── EDA_Analysis.ipynb
+│   └── Advanced_Analytics.ipynb
 ├── scripts/
 │   ├── data_ingestion.py        # Inspects all 10 raw CSVs & validates AMFI coverage
 │   ├── live_nav_fetch.py        # Fetches live NAV JSON from api.mfapi.in
 │   ├── data_cleaning.py         # Cleans raw CSVs into data/processed/
-│   └── load_db.py               # Builds & loads bluestock_mf.db from sql/schema.sql
+│   ├── load_db.py               # Builds & loads bluestock_mf.db from sql/schema.sql
+│   └── recommender.py           # CLI fund recommender by risk appetite (Low/Moderate/High)
 ├── sql/
 │   ├── schema.sql               # Star schema (6 core + 5 supporting tables)
 │   └── queries.sql              # 10 analytical SQL queries
@@ -55,8 +58,11 @@ python scripts/live_nav_fetch.py
 python scripts/data_cleaning.py
 python scripts/load_db.py
 
-# 4. Day 3 — Execute Performance Analytics notebook
+# 4. Day 3–5 — Execute notebooks & run recommender CLI
 jupyter nbconvert --to notebook --execute --inplace notebooks/Performance_Analytics.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/EDA_Analysis.ipynb
+jupyter nbconvert --to notebook --execute --inplace notebooks/Advanced_Analytics.ipynb
+python scripts/recommender.py High
 ```
 
 ## Key Data Notes

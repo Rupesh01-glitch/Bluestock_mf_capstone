@@ -1,0 +1,27 @@
+{
+  "name": "Bluestock MF Analytics",
+  "dataColors": [
+    "#1D4ED8",
+    "#0F766E",
+    "#7C3AED",
+    "#F59E0B",
+    "#DC2626",
+    "#0EA5E9",
+    "#16A34A",
+    "#475569"
+  ],
+  "background": "#F8FAFC",
+  "foreground": "#0F172A",
+  "tableAccent": "#1D4ED8",
+  "good": "#16A34A",
+  "neutral": "#F59E0B",
+  "bad": "#DC2626",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#FFFFFF" } } }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E2E8F0" } }, "radius": 6 }]
+      }
+    }
+  }
+}

@@ -11,7 +11,27 @@ End-to-end mutual fund analytics capstone covering data ingestion, cleaning, SQL
 | **Day 3** | `23 Dec 2026` | Done | Performance Analytics & Fund Scorecard — `notebooks/Performance_Analytics.ipynb` (executed), `data/processed/alpha_beta.csv`, `data/processed/fund_scorecard.csv`, `reports/benchmark_comparison.png`. |
 | **Day 4** | `24 Dec 2026` | Done | Exploratory Data Analysis (EDA) & Charts — `notebooks/EDA_Analysis.ipynb` (executed, 15 PNGs in `reports/` + 2 interactive Plotly views, 10 Markdown findings). |
 | **Day 5** | `28 Dec 2026` | Done | Advanced Analytics, Cohorts & Recommender — `notebooks/Advanced_Analytics.ipynb` (executed), `data/processed/var_cvar_report.csv`, `scripts/recommender.py`, `reports/rolling_sharpe_chart.png`. |
-| **Day 6** | `Upcoming` | Pending | Power BI Dashboard & Final Export — `bluestock_mf_dashboard.pbix`, `Dashboard.pdf`, 4 page PNG screenshots. |
+| **Day 6** | `30 Dec 2026` | In Progress | Power BI Dashboard (D5) — theme (`bluestock_theme.json`), DAX (`dax_measures.md`), and build guide (`day6_build_guide.md`) ready; `.pbix`, `Dashboard.pdf`, and 4 page PNGs pending Power BI Desktop export. |
+
+## Rubric Status (D1–D7, Updated `30 Dec 2026`)
+
+| ID | Deliverable | Format | Weight | Status | Location / Notes |
+| :--- | :--- | :--- | ---: | :--- | :--- |
+| **D1** | ETL pipeline script | `.py` | 15% | Done | `scripts/data_ingestion.py`, `live_nav_fetch.py`, `data_cleaning.py` (CWD-independent `pathlib` paths, `freq='B'` holiday `ffill`) |
+| **D2** | SQLite database | `.db` | 10% | Done | `sql/schema.sql`, `sql/queries.sql` (10 queries), `scripts/load_db.py` (rebuilds local gitignored `bluestock_mf.db`, 11 tables / 88,830 rows) |
+| **D3** | EDA notebook | `.ipynb` | 15% | Done | `notebooks/EDA_Analysis.ipynb` (15 PNGs in `reports/` + 2 Plotly views, 10 Markdown findings) |
+| **D4** | Performance metrics | `.ipynb` + CSVs | 15% | Done | `notebooks/Performance_Analytics.ipynb` (CAGR updated to `252 / n_trading_days`), `alpha_beta.csv`, `fund_scorecard.csv`, `benchmark_comparison.png` |
+| **D5** | Interactive dashboard | `.pbix` | 20% | In Progress | `dashboard/` ready (`bluestock_theme.json`, `dax_measures.md`, `day6_build_guide.md`); GUI export of `.pbix` / PDF / 4 PNGs remaining |
+| **D6** | Advanced analytics | `.ipynb` | 10% | Done | `notebooks/Advanced_Analytics.ipynb`, `var_cvar_report.csv`, `scripts/recommender.py`, `rolling_sharpe_chart.png` |
+| **D7** | Final report + slides | `.pdf` + `.pptx` | 15% | Upcoming | Not started |
+
+## Bonus Challenges (Optional, +10 Marks Each)
+
+- **B1** — Cron job for weekday 8 PM `mfapi.in` fetch *(fastest quick win via Task Scheduler / GitHub Actions)*
+- **B2** — Streamlit web app alternative to Power BI *(strong interactive demo fallback)*
+- **B3** — 5-year Monte Carlo NAV simulation
+- **B4** — Markowitz Efficient Frontier (5 funds)
+- **B5** — Automated weekly HTML email report
 
 ## Repository Structure
 
@@ -36,7 +56,7 @@ Bluestock_mf_capstone/
 ├── reports/
 │   ├── benchmark_comparison.png # Top 5 scorecard funds vs NIFTY 50 & NIFTY 100 (3Y)
 │   └── progress_log.md          # Milestone summary & data quality notes
-├── dashboard/                   # Reserved for Day 6 Power BI deliverables (.gitkeep)
+├── dashboard/                   # Day 6 Power BI theme, DAX measures & build guide (.pbix/PNGs pending)
 ├── data_dictionary.md           # Table, column, and derived output definitions
 ├── requirements.txt             # Core Python dependencies
 └── bluestock_mf.db              # Local SQLite database (gitignored; rebuild via load_db.py)

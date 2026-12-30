@@ -1,3 +1,4 @@
+"""Clean all 10 raw CSVs into data/processed/ with business-day NAV forward-fill."""
 from pathlib import Path
 import pandas as pd
 

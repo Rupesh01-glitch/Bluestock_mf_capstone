@@ -1,3 +1,4 @@
+"""Return top-N mutual funds by Sharpe ratio for a target risk appetite (Low/Moderate/High)."""
 import sys
 from pathlib import Path
 import pandas as pd

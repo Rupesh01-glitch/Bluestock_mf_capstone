@@ -1,3 +1,4 @@
+"""Audit all 10 raw source CSVs, explore fund_master, and validate AMFI coverage."""
 import re
 from pathlib import Path
 import pandas as pd

@@ -1,3 +1,4 @@
+"""Fetch live NAV history from api.mfapi.in and save raw CSVs under data/raw/."""
 from pathlib import Path
 import pandas as pd
 import requests

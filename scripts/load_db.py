@@ -1,3 +1,4 @@
+"""Build bluestock_mf.db from sql/schema.sql and verify CSV row-count parity."""
 import sqlite3
 from pathlib import Path
 import pandas as pd
